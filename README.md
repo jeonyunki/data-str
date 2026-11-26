@@ -1,6 +1,141 @@
 # 전윤기 202430126
 
 
+### 2026.11.26(목) 강의 내용
+
+## 재귀 호출
+
+# 재귀 알고리즘 : 양쪽의 거울에 비친 자신이나 마트료시카 인형처럼 동일한 작동을 무한적으로 반복하는 알고리즘
+# 재귀호출 : 자신을 다시 호출
+
+```python
+# 무한반복
+def open_box():
+    print("The box is now open.")
+    open_box()
+
+
+open_box()
+
+
+# 횟수 제한
+def open_box():
+    global count
+    print("The box is now open.")
+    count -= 1
+    if count == 0:
+        print("The box is now close")
+        return
+    open_box()
+
+
+count = 10
+open_box()
+################################################
+
+def open_box(num):
+    global count
+    count = num
+    count -= 1
+    if count == 0:
+        # print("The box is now close")
+        return
+    open_box(count)
+    print("The box is now open., count:", count)
+
+
+open_box(10)
+
+###########################################
+
+def sum_number(n, m):
+    if n > m:
+        max = n
+        min = m
+    else:
+        max = m
+        min = n
+    foo = min + max
+    bar = foo * max
+    woo = bar/2
+    print(woo)
+
+sum_number(100, 1)
+
+###############################
+
+def count_down(n):
+    if n <= 0:
+        print("Countdown finished!")
+        return
+    print(n)
+    count_down(n - 1)
+
+count_down(5)
+###########################################
+def print_start(num):
+    if num > 0:
+        print_start(num - 1)
+        print("*" * num)
+        
+
+
+print_start(5)
+#########################################
+def gugu(dan):
+    if dan > 9:
+        return
+    for i in range(1, 10):
+        print(f"{dan} * {i} = {dan * i}")
+
+for i in range(2, 10):
+    gugu(i)
+############################################
+def gugu(dan, num = 1):
+
+    print("%d X %d = %d" % (dan, num, dan * num))
+    if num < 9:
+        gugu(dan, num + 1)
+
+
+for i in range(2, 10):
+    gugu(i)
+
+####################################
+def pow(base, exponent):
+    if exponent == 0:
+        return 1
+    else:
+        print("base:", base, "exponent:", exponent)
+        return base * pow(base, exponent - 1)
+
+print(pow(2, 4))
+
+#####################################
+def arr_sum(arr, n):
+    if n <= 0:
+        return 0
+    else:
+        return arr[n - 1] + arr_sum(arr, n - 1)
+
+foo = [1, 2, 3, 4, 5]
+arr_sum(foo, len(foo))
+###################################
+
+def fibonacci(n):
+    if n <= 1:
+        return n
+    else:
+        return fibonacci(n - 1) + fibonacci(n - 2)
+
+print(fibonacci(8))
+
+#####################################
+
+```
+
+
+
 ### 2026.11.19(목) 강의 내용
 
 ## 그래프구조
